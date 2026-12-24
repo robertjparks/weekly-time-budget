@@ -207,6 +207,39 @@ button:focus-visible{outline:3px solid #78bcab;outline-offset:3px}
 .discretionary .meter-key-label{color:#637f69}
 @media(max-width:600px){.meter-key{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 10px}.meter-key-entry{font-size:.67rem;grid-template-columns:10px minmax(0,1fr) auto;gap:4px}.key-swatch{width:10px;height:10px}.meter-key-label{font-size:.68rem}}
 
+
+/* Demand composition and capacity use intentionally separate visuals. */
+.capacity-box{padding:13px 14px 15px;border:1px solid #ffffff24;border-radius:14px;background:#ffffff08;margin:0 0 19px}
+.capacity-heading{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:7px 10px;margin-bottom:9px}
+.capacity-heading b{font-size:.86rem;letter-spacing:-.01em;color:#edf7f2}
+.capacity-gap{font-size:.76rem;font-weight:780;border-radius:8px;line-height:1.3;padding:6px 10px;color:#d5f2df;background:#254e43;max-width:100%}
+.capacity-gap.bad{color:#ffe0d6;background:#663e39;border:1px solid #c4786a66}
+.capacity-line{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;margin-top:9px;align-items:center}
+.capacity-line .capacity-name{font-size:.75rem;color:#c6d9d3;font-weight:650}
+.capacity-line strong{font-size:.78rem;font-weight:790;font-variant-numeric:tabular-nums;color:#f4f8f5}
+.capacity-track{height:12px;background:#ffffff10;border:1px solid #ffffff18;grid-column:1/-1;border-radius:4px;overflow:hidden}
+.capacity-track span{display:block;height:100%;width:0;border-radius:3px;transition:width .18s}
+.capacity-track .cap{background:#8ea9a5}.capacity-track .demand{background:#f0f5f0}
+.discretionary .capacity-box{border-color:#d6e3d7;background:#fff}
+.discretionary .capacity-heading b{color:#27513a}
+.discretionary .capacity-line .capacity-name{color:#59745e}
+.discretionary .capacity-line strong{color:#234832}
+.discretionary .capacity-track{background:#e8eee8;border-color:#e0e9e0}
+.discretionary .capacity-track .cap{background:#a5b8ac}
+.discretionary .capacity-track .demand{background:#536f60}
+.discretionary .capacity-gap{background:#dceedd;color:#275a3b}
+.discretionary .capacity-gap.bad{color:#9a3a31;background:#f7ddd6;border-color:#ead0c9}
+.composition-heading{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:.82rem;font-weight:760;color:#e1eee9;margin:4px 0 8px}
+.composition-heading span:last-child{font-size:.73rem;font-weight:620;color:#b7cbc5;text-align:right}
+.discretionary .composition-heading{color:#254c35}
+.discretionary .composition-heading span:last-child{color:#637f69}
+.meter.composition-meter{padding:0}
+.composition-meter .bar{height:27px}
+.composition-meter .bar>span+span{box-shadow:inset 1px 0 #fff7}
+.composition-copy{font-size:.72rem;line-height:1.4;color:#b6cac4;margin:7px 0 0}
+.discretionary .composition-copy{color:#607c67}
+@media(max-width:600px){.capacity-box{padding:11px 10px;margin-bottom:14px}.capacity-gap{font-size:.69rem;padding:5px 7px}.capacity-heading b{font-size:.8rem}.capacity-line .capacity-name,.capacity-line strong{font-size:.7rem}.composition-heading{font-size:.75rem}.composition-heading span:last-child,.composition-copy{font-size:.69rem}.composition-meter .bar{height:25px}}
+
 </style>
 </head><body><main>
 <header>
@@ -219,24 +252,34 @@ button:focus-visible{outline:3px solid #78bcab;outline-offset:3px}
     <div class="stat"><small>Planned</small><strong id="planned">0</strong><span>h</span><div class="metric-detail" id="plannedDetail">0% of week</div></div>
     <div class="stat"><small id="remainingLabel">Hours left</small><strong id="remaining">168</strong><span>h</span><div class="metric-detail" id="remainingDetail">Room to spare</div></div>
   </div>
-  <div class="meter-top"><span>Hours allocated</span><span id="meterNote">0 hours planned</span></div>
-  <div class="meter"><div class="limit-label" id="limitLabel">168 h limit</div><div class="bar" id="bar" aria-label="Weekly allocation"></div><div class="overflow" id="overflow" hidden></div><div class="limit-marker" id="limitMarker"></div></div>
-  <div class="axis"><span>0 h</span><span id="scaleEnd">168 h</span></div>
-  <div id="weeklyMeterKey" class="meter-key" aria-label="Weekly allocation chart color key"></div><p class="meter-key-label">Colors show activity categories. Stripes overlay the hours beyond the 168-hour limit; they are not a separate activity.</p>
+  <div class="capacity-box" aria-label="Mix of planned hours capacity compared with planned hours">
+    <div class="capacity-heading"><b>Available vs. planned</b><span class="capacity-gap" id="weekGap"></span></div>
+    <div class="capacity-line"><span class="capacity-name">Weekly capacity</span><strong id="weekCapacityNumber"></strong><div class="capacity-track" aria-hidden="true"><span class="cap" id="weekCapacityFill"></span></div></div>
+    <div class="capacity-line"><span class="capacity-name">All planned time</span><strong id="weekDemandNumber"></strong><div class="capacity-track" aria-hidden="true"><span class="demand" id="weekDemandFill"></span></div></div>
+  </div>
+  <div class="composition-heading"><span>Mix of planned hours</span><span id="meterNote"></span></div>
+  <div class="meter composition-meter"><div class="bar" id="bar" aria-label="Composition of planned hours"></div></div>
+  <div class="axis"><span>0 h</span><span id="scaleEnd"></span></div>
+  <div id="weeklyMeterKey" class="meter-key" aria-label="Planned-hours category color key"></div><p class="composition-copy">Colors show each activity category’s share of the hours you plan to spend. Nothing in this chart identifies time to cut.</p>
   <p id="guidance" class="status" aria-live="polite"></p><p class="incomplete-note" id="estimateWarning" hidden>Family time has not been estimated yet. The totals currently count it as zero; they are incomplete until you enter an estimate.</p>
 </section>
 <section class="panel discretionary" aria-label="Discretionary time budget">
-  <div class="disc-head"><div><div class="eyebrow">After essential commitments</div><h2>Discretionary time</h2><p>Subtract the commitments that are fixed for this week. Use the remaining hours for choices and flexibility. Fixed doesn’t mean more important; it means you are not planning to change it right now.</p></div></div>
+  <div class="disc-head"><div><div class="eyebrow">After essential commitments</div><h2>Discretionary time</h2><p>Start with school, meals and sleep as fixed, then subtract them from the week. Use remaining hours for choices and flexibility. Fixed doesn’t mean more important; it means you are not planning to change it right now. You can choose different fixed commitments below.</p></div></div>
   <div class="disc-metrics">
     <div class="disc-stat"><small>Fixed commitments</small><strong id="fixedTotal">0</strong><span> h</span><div class="detail">Inelastic hours</div></div>
     <div class="disc-stat available"><small>Discretionary budget</small><strong id="discAvailable">168</strong><span> h</span><div class="detail">168 hours minus fixed time</div></div>
     <div class="disc-stat"><small>Flexible time planned</small><strong id="discPlanned">0</strong><span> h</span><div class="detail">All flexible activities</div></div>
     <div class="disc-stat"><small id="discBalanceLabel">Discretionary hours left</small><strong id="discBalance">168</strong><span> h</span><div class="detail" id="discBalanceDetail">Free to allocate</div></div>
   </div>
-  <div class="meter-top"><span>Flexible allocation only</span><span id="discMeterNote"></span></div>
-  <div class="meter"><div class="limit-label" id="discLimitLabel"></div><div class="bar" id="discBar" aria-label="Discretionary allocation"></div><div class="overflow" id="discOverflow" hidden></div><div class="limit-marker" id="discLimitMarker"></div></div>
+  <div class="capacity-box" aria-label="Mix of flexible hours capacity compared with planned hours">
+    <div class="capacity-heading"><b>Available vs. planned</b><span class="capacity-gap" id="discGap"></span></div>
+    <div class="capacity-line"><span class="capacity-name">Discretionary capacity</span><strong id="discCapacityNumber"></strong><div class="capacity-track" aria-hidden="true"><span class="cap" id="discCapacityFill"></span></div></div>
+    <div class="capacity-line"><span class="capacity-name">All flexible planned time</span><strong id="discDemandNumber"></strong><div class="capacity-track" aria-hidden="true"><span class="demand" id="discDemandFill"></span></div></div>
+  </div>
+  <div class="composition-heading"><span>Mix of flexible hours</span><span id="discMeterNote"></span></div>
+  <div class="meter composition-meter"><div class="bar" id="discBar" aria-label="Composition of planned hours"></div></div>
   <div class="axis"><span>0 h</span><span id="discScaleEnd"></span></div>
-  <div id="discMeterKey" class="meter-key" aria-label="Discretionary allocation chart color key"></div><p class="meter-key-label">The same category colors show flexible activities only. Stripes mark planned hours beyond your discretionary limit.</p>
+  <div id="discMeterKey" class="meter-key" aria-label="Planned-hours category color key"></div><p class="composition-copy">The same category colors show only the flexible portion of each category. Nothing in this chart identifies time to cut.</p>
   <p class="status" id="discGuidance" aria-live="polite"></p>
   <div class="flex-breakdown" aria-label="Ranked discretionary activities">
     <h3>Where does flexible time go?</h3>
@@ -285,7 +328,7 @@ const groups=[
 ];
 const keys=groups.flatMap(g=>g.rows.map(r=>r[0])),legacyKeys=keys.slice(0,-1);const defaults={sleep:63,meals:7,chores:2,transit:4,school:35,homework:10,sat:2,college:2,robotics:8,ski:6,gym:4,music:2,friends:12,screen:5,family:0};
 function valid(n){return Number.isFinite(n)&&n>=0&&n<=168}
-const fixedDefaults=Object.fromEntries(keys.map(k=>[k,['sleep','meals','chores','transit','school','homework','music'].includes(k)]));
+const fixedDefaults=Object.fromEntries(keys.map(k=>[k,['sleep','meals','school'].includes(k)]));
 const encodeFixed=f=>keys.map(k=>f[k]?'1':'0').join('');
 function fromFragment(){
   const parts=location.hash.slice(1).split('&');const f=parts[0];if(!f.startsWith('v1='))return null;
@@ -384,84 +427,82 @@ el('whatIfNumber').addEventListener('input',()=>{previewNotice();const n=Number(
 el('whatIfNumber').addEventListener('change',()=>renderWhatIf());
 el('whatIfReset').onclick=()=>{previewNotice();setWhatIfSelection(whatIfKey,false)};
 el('whatIfApply').onclick=()=>{if(!whatIfKey||fixed[whatIfKey])return;const key=whatIfKey,n=whatIfTarget;if(!valid(n)||n>=values[key])return;values[key]=n;if(key==='family')familyEstimated=true;el(key).value=n;whatIfBaseline=n;whatIfTarget=n;update();el('whatIfNotice').textContent='Applied. Your plan has been updated.';el('feedback').textContent='Reduction applied to your plan.'};
-function meterKey(container,flexOnly,remaining){
+function capacityComparison(prefix,budget,planned){
+  const scale=Math.max(budget,planned)||1,balance=budget-planned,gap=el(prefix+'Gap');
+  el(prefix+'CapacityNumber').textContent=fmt(budget)+' h';
+  el(prefix+'DemandNumber').textContent=fmt(planned)+' h';
+  el(prefix+'CapacityFill').style.width=(100*budget/scale)+'%';
+  el(prefix+'DemandFill').style.width=(100*planned/scale)+'%';
+  gap.textContent=balance<0?fmt(-balance)+' h to resolve — you decide where':balance>0?fmt(balance)+' h left to allocate':'Hours balance exactly';
+  gap.className='capacity-gap'+(balance<0?' bad':'');
+}
+function meterKey(container,flexOnly){
   const host=el(container);host.replaceChildren();
-  function entry(label,value,color,stripes=false){
-    const item=node('div','meter-key-entry'+(stripes?' key-over':''));
-    const sw=node('span','key-swatch'+(stripes?' key-stripes':''));sw.style.background=color;sw.setAttribute('aria-hidden','true');
-    item.append(sw,node('span',null,label),node('span','key-hours',value));host.append(item)
-  }
   for(const g of groups){
     const rows=flexOnly?g.rows.filter(([k])=>!fixed[k]):g.rows;
     if(!rows.length)continue;
     const hours=rows.reduce((sum,[k])=>sum+values[k],0),unknown=rows.length===1&&rows[0][0]==='family'&&!familyEstimated;
     if(flexOnly&&!hours&&!unknown)continue;
-    entry(g.title,unknown?'Not set':fmt(hours)+' h',g.color)
+    const item=node('div','meter-key-entry'),sw=node('span','key-swatch');sw.style.background=g.color;sw.setAttribute('aria-hidden','true');
+    item.append(sw,node('span',null,g.title),node('span','key-hours',unknown?'Not set':fmt(hours)+' h'));host.append(item)
   }
-  if(remaining>0)entry('Unallocated',fmt(remaining)+' h',flexOnly?'#dfebe0':'#49625f');
-  if(remaining<0)entry('Over budget',fmt(-remaining)+' h','#a74a39',true);
 }
 function updateDiscretionary(){
   const fixedTotal=keys.reduce((sum,k)=>sum+(fixed[k]?values[k]:0),0);
   const flexible=groups.flatMap(g=>g.rows.filter(([k])=>!fixed[k]).map(([k,label])=>({key:k,label,color:g.color,hours:values[k],unestimated:k==='family'&&!familyEstimated}))).sort((a,b)=>Number(a.unestimated)-Number(b.unestimated)||b.hours-a.hours);
   const planned=flexible.reduce((sum,a)=>sum+a.hours,0),budget=Math.max(0,H-fixedTotal),balance=budget-planned,deficit=Math.max(0,fixedTotal-H);
-  const scale=Math.max(budget,planned)||1,limit=budget/scale*100;
+  const scale=planned||1;
   el('fixedTotal').textContent=fmt(fixedTotal);el('discAvailable').textContent=fmt(budget);el('discPlanned').textContent=fmt(planned);
   el('discBalanceLabel').textContent=balance<0?'Discretionary hours over':'Discretionary hours left';
   el('discBalance').textContent=fmt(Math.abs(balance));el('discBalance').className=balance<0?'bad':'good';
   el('discBalanceDetail').textContent=balance<0?'Needs adjustment':balance===0?'No discretionary buffer':'Free to allocate';
-  el('discMeterNote').textContent=fmt(planned)+' planned / '+fmt(budget)+' available';
-  el('discLimitLabel').textContent=fmt(budget)+' h limit';el('discLimitLabel').style.left=limit+'%';
-  el('discLimitLabel').style.transform=limit<18?'none':'translateX(-100%)';el('discLimitMarker').style.left=limit+'%';
-  el('discOverflow').hidden=balance>=0;el('discOverflow').style.left=limit+'%';el('discOverflow').style.width=(100-limit)+'%';
-  el('discScaleEnd').textContent=fmt(Math.max(budget,planned))+' h';
+  capacityComparison('disc',budget,planned);
+  el('discMeterNote').textContent=fmt(planned)+' h planned';
+  el('discScaleEnd').textContent=fmt(planned)+' h';
   const extra=deficit>0?'Fixed commitments already exceed the entire week by '+fmt(deficit)+' hours. ':'';
-  el('discGuidance').textContent=extra+(balance<0?'Flexible activities exceed your discretionary budget by '+fmt(-balance)+' hours. Keep fixed essentials intact and choose which commitments to adjust.':balance===0?'All discretionary hours are allocated.':'You have '+fmt(balance)+' discretionary hours not yet allocated.');
+  el('discGuidance').textContent=extra+(balance<0?fmt(-balance)+' discretionary hours to resolve. You choose which estimates or commitments to change; no activity has been selected for a reduction.':balance===0?'All discretionary hours are allocated.':'You have '+fmt(balance)+' discretionary hours not yet allocated.');
   el('discGuidance').className='status '+(balance<0||deficit>0?'bad':'good');
   const bar=el('discBar'),list=el('discList');bar.replaceChildren();list.replaceChildren();
-  bar.setAttribute('aria-label','Discretionary allocation: '+fmt(planned)+' planned, '+fmt(budget)+' available, '+fmt(Math.max(0,-balance))+' over');
+  bar.setAttribute('aria-label','Composition of '+fmt(planned)+' planned flexible hours by category, independent of the discretionary limit');
+  for(const g of groups){const n=g.rows.reduce((sum,[k])=>sum+(fixed[k]?0:values[k]),0);if(n>0){const seg=node('span');seg.style.width=(100*n/scale)+'%';seg.style.background=g.color;seg.title=g.title+': '+fmt(n)+' flexible hours';bar.append(seg)}}
   if(flexible.length){
     const header=node('div','disc-item disc-header');header.append(node('span',null,'Activity'),node('span',null,'Hours'),node('span',null,'% planned'),node('span',null,'% budget'));list.append(header)
   }
   for(const [rank,a] of flexible.entries()){
-    if(a.hours>0){const seg=node('span');seg.style.width=(100*a.hours/scale)+'%';seg.style.background=a.color;seg.title=a.label+': '+fmt(a.hours)+' hours';bar.append(seg)}
     const item=node('div','disc-item'+(a.unestimated?' unestimated':'')),label=node('div','disc-name'),dot=node('span','dot');dot.style.background=a.color;label.append(node('span','rank',a.unestimated?'—':String(rank+1)+'.'),dot,document.createTextNode(a.label));
     const amount=node('div','disc-num',a.unestimated?'Not set':fmt(a.hours)+' h'),share=node('div','disc-pct',a.unestimated?'—':pct1(a.hours,planned)),ofBudget=node('div','disc-of-budget',a.unestimated?'—':pct1(a.hours,budget));
     share.setAttribute('aria-label','Share of planned flexible time: '+(a.unestimated?'not estimated':pct1(a.hours,planned)));ofBudget.setAttribute('aria-label','Share of available discretionary budget: '+(a.unestimated?'not estimated':pct1(a.hours,budget)));
     const track=node('div','track'),fill=node('span');fill.style.width=(planned>0?100*a.hours/planned:0)+'%';fill.style.background=a.color;track.setAttribute('aria-hidden','true');track.append(fill);item.append(label,amount,share,ofBudget,track);list.append(item)
   }
   if(!flexible.length)list.append(node('div','note','No flexible activities. Tap a fixed label below to reclassify one.'));
-  meterKey('discMeterKey',true,balance);
+  meterKey('discMeterKey',true);
   updateWhatIf(flexible,budget,planned,deficit);
   for(const k of keys){const t=toggles.get(k);t.textContent=fixed[k]?'Fixed':'Flexible';t.className='classification'+(fixed[k]?' is-fixed':'');t.setAttribute('aria-pressed',String(fixed[k]))}
 }
 function update(){
-  const total=keys.reduce((sum,k)=>sum+values[k],0);const left=H-total;const scale=Math.max(H,total);
-  const over=Math.max(0,-left),limit=H/scale*100;
+  const total=keys.reduce((sum,k)=>sum+values[k],0);const left=H-total;const scale=total||1;
   el('planned').textContent=fmt(total);el('plannedDetail').textContent=percent(total)+' of week';
   el('remainingLabel').textContent=left<0?'Over budget':'Hours left';el('remaining').textContent=fmt(Math.abs(left));
   el('remaining').className=left<0?'bad':'good';el('remainingDetail').textContent=left<0?'Needs adjustment':left===0?'No buffer':'Unallocated time';
   el('budgetState').textContent=left<0?'▲ Over budget':left===0?'● Exactly full':'✓ Fits the week';
   el('budgetState').className='pill '+(left<0?'bad':'good');
-  el('guidance').textContent=left<0?'This plan is '+fmt(over)+' hours over budget. The striped area shows the extra planned time beyond 168 hours.':left===0?'Your week fits exactly, but there is no buffer.':'You have '+fmt(left)+' unallocated hours for transitions, downtime or other activities.';
+  el('guidance').textContent=left<0?fmt(-left)+' hours to resolve. This comparison does not choose what to cut; the decisions are yours.':left===0?'Your week fits exactly, but there is no buffer.':'You have '+fmt(left)+' unallocated hours for transitions, downtime or other activities.';
   el('guidance').className='status '+(left<0?'bad':'good');
-  el('meterNote').textContent=fmt(total)+' planned · '+percent(total)+' of budget';
+  capacityComparison('week',H,total);el('meterNote').textContent=fmt(total)+' h planned';
   el('bar').replaceChildren();el('legend').replaceChildren();
   el('estimateWarning').hidden=familyEstimated;el('familyEstimateNote').textContent=familyEstimated?'Family time is included in your estimate. Count shared meals or outings only once.':'Not estimated yet. Enter hours for family time; totals count 0 h until then. Count shared meals or outings only once.';el('familyEstimateNote').className='family-estimate-note'+(familyEstimated?'':' pending');
-  el('limitLabel').style.left=limit+'%';el('limitMarker').style.left=limit+'%';
-  el('overflow').hidden=over===0;el('overflow').style.left=limit+'%';el('overflow').style.width=(100-limit)+'%';
-  el('scaleEnd').textContent=fmt(scale)+' h';
-  el('bar').setAttribute('aria-label','Weekly allocation: '+fmt(total)+' planned, '+fmt(over)+' over 168 hours');
+  el('scaleEnd').textContent=fmt(total)+' h';
+  el('bar').setAttribute('aria-label','Composition of '+fmt(total)+' planned weekly hours by category, independent of the 168-hour limit');
   for(const g of groups){
     const n=g.rows.reduce((sum,[k])=>sum+values[k],0);const unknown=g.rows.length===1&&g.rows[0][0]==='family'&&!familyEstimated;g.total.textContent=unknown?'Not set':fmt(n)+' h';
-    const seg=node('span');seg.style.width=(100*n/scale)+'%';seg.style.background=g.color;seg.title=g.title+': '+fmt(n)+' hours';el('bar').append(seg);
+    if(n>0){const seg=node('span');seg.style.width=(100*n/scale)+'%';seg.style.background=g.color;seg.title=g.title+': '+fmt(n)+' hours';el('bar').append(seg)}
     const card=node('div','breakdown-card'),label=node('div','label'),dot=node('span','dot');dot.style.background=g.color;label.append(dot,document.createTextNode(g.title));
     const amount=node('div','cat-total');amount.append(document.createTextNode(unknown?'—':fmt(n)+' '),node('small',null,unknown?'':'h'));
     const sub=node('div','cat-sub',unknown?'Not estimated':percent(n)+' of the week'),track=node('div','track'),fill=node('span');fill.style.background=g.color;fill.style.width=Math.min(100,100*n/H)+'%';track.append(fill);
     card.append(label,amount,sub,track);el('legend').append(card);
     for(const [k] of g.rows)bars.get(k).style.width=Math.min(100,100*values[k]/H)+'%'
   }
-  meterKey('weeklyMeterKey',false,left);
+  meterKey('weeklyMeterKey',false);
   updateDiscretionary();
   try{localStorage.setItem(storageKey,JSON.stringify({values,fixed,familyEstimated}))}catch{}
 }
