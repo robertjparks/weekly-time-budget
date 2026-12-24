@@ -6,22 +6,125 @@
 <meta name="referrer" content="no-referrer">
 <title>Make Your Week Add Up</title>
 <style>
-:root{color-scheme:light;--ink:#13263a;--muted:#617184;--line:#dee6ed;--blue:#2861a2;--green:#006b50;--red:#a23a2f;--paper:#f3f7fa;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink)}main{max-width:920px;margin:auto;padding:36px 20px 60px}h1{font-size:clamp(2rem,6vw,3.1rem);letter-spacing:-.055em;line-height:1.05;margin:0 0 12px}h2{font-size:1.1rem;margin:0 0 12px}p{line-height:1.55;color:var(--muted);margin:0 0 14px}.eyebrow{letter-spacing:.13em;font-size:.78rem;font-weight:750;text-transform:uppercase;color:var(--blue);margin-bottom:12px}.summary{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:25px 0 16px}.stat,.panel{background:white;border:1px solid var(--line);border-radius:18px;box-shadow:0 3px 14px #2334480a}.stat{padding:18px 16px;min-width:0}.stat small{display:block;color:var(--muted);font-weight:650;margin:0 0 8px}.stat strong{font-size:clamp(1.55rem,5vw,2.6rem);font-variant-numeric:tabular-nums;letter-spacing:-.05em}.bad{color:var(--red)}.good{color:var(--green)}.panel{padding:20px;margin:18px 0}.bar{height:22px;display:flex;overflow:hidden;border-radius:999px;background:#e9eef2;position:relative}.bar span{height:100%;transition:width .12s}.legend{display:flex;flex-wrap:wrap;gap:9px 16px;margin-top:12px;color:var(--muted);font-size:.82rem}.dot{display:inline-block;border-radius:50%;width:10px;height:10px;margin-right:6px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.group{border:1px solid var(--line);border-radius:12px;padding:14px}.group h3{font-size:.93rem;margin:0 0 5px;display:flex;align-items:center;gap:8px}.group h3 output{margin-left:auto;color:var(--muted);font-variant-numeric:tabular-nums}.row{display:grid;grid-template-columns:1fr 82px;gap:6px;align-items:center;padding:10px 0;border-top:1px solid #edf1f4}.row:first-of-type{border-top:0}.row label{font-size:.92rem;font-weight:620}.row small{font-size:.75rem;display:block;color:var(--muted);font-weight:400;margin-top:3px}.row input{font:inherit;font-variant-numeric:tabular-nums;padding:8px;border:1px solid #b8c6d1;border-radius:8px;width:100%;text-align:right;color:var(--ink);background:#fcfdfe}.buttons{display:flex;flex-wrap:wrap;gap:10px;margin-top:15px}button{font:inherit;font-weight:650;padding:10px 15px;color:var(--blue);border:1px solid var(--line);border-radius:10px;background:white;cursor:pointer}.primary{background:var(--blue);color:white;border-color:var(--blue)}.status{font-size:.93rem;min-height:1.4rem;margin:10px 0 0}.note{font-size:.85rem;margin-top:14px}button:focus-visible,input:focus-visible{outline:3px solid #8ab7ec;outline-offset:2px}@media(max-width:620px){main{padding:24px 14px 40px}.summary{gap:6px}.stat{padding:14px 10px}.stat small{font-size:.74rem}.panel{padding:14px}.grid{grid-template-columns:1fr}.legend{gap:7px 12px}}
+:root {
+  color-scheme: light;
+  --ink:#102b30; --muted:#5b6b6f; --line:#dfe8e5; --paper:#f3f6f3; --card:#fff;
+  --navy:#122f34; --green:#087657; --red:#b03d31; --blue:#196a91; --gold:#986412;
+  font-family: system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink)}
+main{max-width:1120px;margin:auto;padding:34px 24px 56px}
+header{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:24px}
+h1{font-size:clamp(2.25rem,6vw,4.35rem);line-height:.98;letter-spacing:-.067em;margin:8px 0 14px;max-width:760px;font-weight:790}
+h2{font-size:1.25rem;line-height:1.2;letter-spacing:-.025em;margin:0 0 8px}
+p{line-height:1.5;color:var(--muted);margin:0 0 13px}
+.eyebrow{letter-spacing:.15em;font-size:.73rem;font-weight:800;text-transform:uppercase;color:#27645a}
+.lead{font-size:.98rem;max-width:680px;margin-bottom:0}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 4px 20px #17342e09;margin:18px 0}
+.hero{background:var(--navy);color:#fff;position:relative;overflow:hidden;border:0;padding:24px}
+.hero::before{content:"";position:absolute;width:410px;height:410px;border-radius:50%;right:-200px;top:-220px;background:#315453;filter:blur(4px);pointer-events:none}
+.hero>*{position:relative}
+.hero-title{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.hero-title .eyebrow{color:#c1dcd1}
+.pill{border:1px solid #ffffff35;border-radius:999px;padding:7px 12px;font-weight:700;font-size:.77rem;color:#c9e4d7;white-space:nowrap}
+.pill.bad{color:#ffd7ce;border-color:#f49d8c77;background:#663e39}
+.pill.good{color:#cbf4df;border-color:#80bc9c66;background:#1f5148}
+.summary{display:grid;grid-template-columns:minmax(0,1.16fr) 1fr 1fr;gap:12px;align-items:stretch;margin:14px 0 22px}
+.stat{padding:16px;border-radius:16px;background:#ffffff0c;border:1px solid #ffffff16;min-width:0}
+.stat:first-child{background:#eff8e6;color:#183b35;border-color:transparent}
+.stat small{display:block;color:#bbd0cc;font-size:.77rem;font-weight:650;margin-bottom:5px}
+.stat:first-child small{color:#45645a}
+.stat strong{font-size:clamp(2rem,6vw,3.8rem);font-variant-numeric:tabular-nums;font-weight:800;line-height:1;letter-spacing:-.075em;display:inline-block}
+.stat strong+span{font-size:.83rem;font-weight:650;color:#a9c1bc;padding-left:3px}
+.stat:first-child strong+span{color:#678071}
+.stat strong.bad{color:#ffad9b}.stat strong.good{color:#b6f3d2}
+.metric-detail{display:block;color:#b6cbc5;font-size:.73rem;margin-top:8px}
+.stat:first-child .metric-detail{color:#527264}
+.meter-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:5px 0 10px;font-size:.78rem;font-weight:650;color:#c4d6d2}
+.meter{position:relative;padding-top:24px}
+.bar{height:37px;border-radius:9px;display:flex;background:#ffffff15;position:relative;overflow:hidden;width:100%;outline:1px solid #ffffff20}
+.bar>span{height:100%;transition:width .2s;flex:none;white-space:nowrap}
+.limit-marker{position:absolute;top:20px;height:45px;border-left:2px solid #fff;z-index:3;pointer-events:none;transition:left .2s}
+.limit-label{position:absolute;top:0;transform:translateX(-100%);font-size:.71rem;font-weight:850;color:#fff;white-space:nowrap;transition:left .2s}
+.overflow{position:absolute;top:24px;height:37px;background:repeating-linear-gradient(135deg,#471e20b5 0,#471e20b5 3px,#f6b09a75 3px,#f6b09a75 7px);border-radius:0 9px 9px 0;pointer-events:none;transition:left .2s,width .2s;z-index:2}
+.axis{display:flex;justify-content:space-between;margin-top:8px;color:#bacdca;font-size:.73rem;font-variant-numeric:tabular-nums}
+.hero .status{margin:13px 0 0;min-height:0;color:#e1eee9;font-size:.9rem}
+.hero .status.bad{color:#ffd2c8}
+.hero .status.good{color:#c9f3e0}
+.breakdown{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin:16px 0 0}
+.breakdown-card{border:1px solid var(--line);border-radius:15px;padding:14px 12px;min-width:0;background:#fff}
+.breakdown-card .label{display:flex;align-items:center;gap:7px;font-size:.78rem;font-weight:700;min-height:34px}
+.dot{display:inline-block;border-radius:50%;width:11px;height:11px;flex:none}
+.cat-total{font-size:1.8rem;font-weight:780;line-height:1.3;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.cat-total small{font-size:.79rem;color:var(--muted);letter-spacing:0;font-weight:600}
+.cat-sub{font-size:.76rem;color:var(--muted);margin:4px 0 9px}
+.track{height:6px;background:#e9efec;border-radius:999px;overflow:hidden;width:100%}
+.track span{display:block;height:100%;width:0;border-radius:999px;transition:width .18s}
+.panel-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.panel-head .note{font-size:.75rem;margin:2px 0 0;max-width:300px;text-align:right}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:16px}
+.group{border:1px solid var(--line);border-radius:15px;padding:16px;background:#fcfdfc;min-width:0}
+.group h3{font-size:1.02rem;letter-spacing:-.025em;margin:0;display:flex;align-items:center;gap:8px}
+.group h3 output{margin-left:auto;color:var(--ink);white-space:nowrap;font-size:.93rem;font-weight:800;font-variant-numeric:tabular-nums}
+.group .group-desc{font-size:.73rem;color:var(--muted);margin:3px 0 5px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 88px;gap:12px;align-items:center;padding:11px 0;border-top:1px solid #e5ece8}
+.row:first-of-type{border-top:0}
+.row-info{min-width:0}
+.row label{font-size:.91rem;font-weight:650;display:block;margin-bottom:5px}
+.row .track{height:5px}
+.row .track span{opacity:.87}
+.inputwrap{display:flex;align-items:center;gap:3px;border:1px solid #cbd8d4;border-radius:9px;background:#fff;padding:3px 7px 3px 3px;min-width:0}
+.inputwrap input{font:inherit;font-size:1rem;font-feature-settings:"tnum";font-weight:750;padding:6px 2px;color:var(--ink);width:100%;min-width:0;border:0;background:transparent;text-align:right;appearance:textfield;-moz-appearance:textfield}
+.inputwrap input::-webkit-outer-spin-button,.inputwrap input::-webkit-inner-spin-button{appearance:none;margin:0}
+.inputwrap span{font-size:.73rem;color:var(--muted);font-weight:650}
+.inputwrap:focus-within{outline:3px solid #78bcab;outline-offset:1px}
+.inputwrap input:focus{outline:none}
+.buttons{display:flex;flex-wrap:wrap;gap:9px;margin:18px 0 0}
+button{font:inherit;font-size:.88rem;font-weight:700;padding:12px 16px;min-height:44px;color:#244f47;border:1px solid #d8e3dd;border-radius:11px;background:#fff;cursor:pointer}
+button:hover{background:#edf6ed}
+.primary{background:#19634e;color:white;border-color:#19634e}
+.primary:hover{background:#144f3e}
+button:focus-visible{outline:3px solid #78bcab;outline-offset:3px}
+.status{font-size:.87rem;min-height:1.2rem;margin:8px 0 0}.status:empty{display:none}
+.note{font-size:.81rem;color:var(--muted);margin:12px 0 0}
+.conversation{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:12px}
+.prompt{border:1px solid var(--line);border-radius:13px;padding:14px;font-size:.85rem;line-height:1.5;color:var(--ink);background:#f5f8f4}
+.prompt b{display:block;color:#2c6457;font-size:.73rem;margin-bottom:5px;letter-spacing:.05em;text-transform:uppercase}
+@media(max-width:760px){.breakdown{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}.conversation{grid-template-columns:1fr}.panel-head .note{text-align:left;max-width:none}.panel-head{display:block}}
+@media(max-width:520px){main{padding:22px 13px 34px}header{margin-bottom:14px}h1{font-size:2.65rem;max-width:360px}.lead{font-size:.91rem}.panel{padding:15px;border-radius:17px;margin:12px 0}.hero{padding:17px 14px}.hero-title{gap:9px}.hero-title .eyebrow{font-size:.65rem}.pill{font-size:.69rem;padding:6px 9px}.summary{gap:7px;margin:11px 0 14px;grid-template-columns:1.08fr 1fr 1fr}.stat{padding:11px 8px;border-radius:11px}.stat small{font-size:.66rem;margin-bottom:4px;white-space:normal}.stat strong{font-size:clamp(1.6rem,8vw,2.3rem)}.stat strong+span{font-size:.62rem;padding-left:2px}.metric-detail{font-size:.65rem;margin-top:6px;line-height:1.25}.meter-top{font-size:.7rem}.bar{height:32px}.overflow{height:32px}.limit-marker{height:40px}.hero .status{font-size:.83rem}.breakdown{gap:8px;margin-top:10px}.breakdown-card{padding:12px}.breakdown-card .label{min-height:0;font-size:.73rem;line-height:1.25}.cat-total{font-size:1.7rem}.cat-sub{font-size:.7rem}.group{padding:13px}.panel-head .note{font-size:.76rem}.buttons button{flex:1 1 auto}.buttons .primary{flex-basis:100%}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head><body><main>
-<div class="eyebrow">168 hours · Weekly planner</div>
-<h1>Make your week add up.</h1>
-<p>Every week has the same 168 hours. Change the estimates below to see whether your commitments fit. Use one typical week, count overlapping activities only once, and leave room for transitions and downtime.</p>
-<section class="summary" aria-label="Weekly totals">
-<div class="stat"><small>Hours available</small><strong>168</strong></div>
-<div class="stat"><small>Hours planned</small><strong id="planned">0</strong></div>
-<div class="stat"><small id="remainingLabel">Hours left</small><strong id="remaining">168</strong></div>
+<header>
+  <div><div class="eyebrow">A little math for a better week</div><h1>Make your week<br>add up.</h1><p class="lead">There are only 168 hours in a week. Adjust your estimates to make room for the things that matter, without double-counting overlapping commitments.</p></div>
+</header>
+<section class="panel hero" aria-label="Your weekly time budget">
+  <div class="hero-title"><div class="eyebrow">The 168-hour budget</div><div class="pill" id="budgetState">Calculating…</div></div>
+  <div class="summary" aria-label="Weekly totals">
+    <div class="stat"><small>Available</small><strong>168</strong><span>h</span><div class="metric-detail">24 hours × 7 days</div></div>
+    <div class="stat"><small>Planned</small><strong id="planned">0</strong><span>h</span><div class="metric-detail" id="plannedDetail">0% of week</div></div>
+    <div class="stat"><small id="remainingLabel">Hours left</small><strong id="remaining">168</strong><span>h</span><div class="metric-detail" id="remainingDetail">Room to spare</div></div>
+  </div>
+  <div class="meter-top"><span>Hours allocated</span><span id="meterNote">0 hours planned</span></div>
+  <div class="meter"><div class="limit-label" id="limitLabel">168 h limit</div><div class="bar" id="bar" aria-label="Weekly allocation"></div><div class="overflow" id="overflow" hidden></div><div class="limit-marker" id="limitMarker"></div></div>
+  <div class="axis"><span>0 h</span><span id="scaleEnd">168 h</span></div>
+  <p id="guidance" class="status" aria-live="polite"></p>
 </section>
-<section class="panel"><h2>Your weekly allocation</h2><div class="bar" id="bar" aria-label="Weekly allocation"></div><div class="legend" id="legend"></div><p id="guidance" class="status" aria-live="polite"></p></section>
-<section class="panel"><h2>Adjust hours per week</h2><p class="note">For daily activities, multiply hours per session by days per week. Values are estimates, not a judgment.</p><div class="grid" id="groups"></div>
-<div class="buttons"><button class="primary" id="share">Copy link to this plan</button><button id="reset">Reset to starting plan</button><button id="clear">Clear all hours</button></div><p id="feedback" class="status" aria-live="polite"></p><p class="note">The calculator runs entirely in your browser. Changes are saved on this device. The share link contains the numbers in its URL fragment, so only send it to people you want to see your plan.</p></section>
-<section class="panel"><h2>Conversation starters</h2><p>Which commitments are seasonal? What can overlap? Which activities are non-negotiable? If the plan is over 168 hours, what would you change before cutting sleep?</p></section>
+<section class="panel" aria-label="Category breakdown"><h2>Where the hours go</h2><p class="note">Each category as a share of the 168 available hours.</p><div class="breakdown" id="legend"></div></section>
+<section class="panel">
+  <div class="panel-head"><div><div class="eyebrow">Adjust your plan</div><h2>Hours per activity</h2></div><p class="note">Enter hours per week. For repeated activities, multiply hours per session by sessions per week.</p></div>
+  <div class="grid" id="groups"></div>
+  <div class="buttons"><button class="primary" id="share">Copy link to this plan</button><button id="reset">Reset to starting plan</button><button id="clear">Clear all hours</button></div>
+  <p id="feedback" class="status" aria-live="polite"></p><p class="note">The calculator runs entirely in your browser. Changes are saved on this device. Links include the numbers in the URL fragment; only send them to people you want to see your plan.</p>
+</section>
+<section class="panel"><h2>Make it realistic</h2><div class="conversation">
+  <div class="prompt"><b>01 · Check the week</b>Which activities are seasonal or only happen some weeks?</div>
+  <div class="prompt"><b>02 · Count each hour once</b>Which activities happen simultaneously? Include transit and transitions.</div>
+  <div class="prompt"><b>03 · Keep the essentials</b>What could you change to make the plan fit before cutting sleep?</div>
+</div></section>
 </main><script>
+
 'use strict';
 const groups=[
 {title:'Health & essentials',color:'#238567',rows:[['sleep','Sleep'],['meals','Eating'],['chores','Laundry & cleanup'],['transit','Transit']]},
@@ -32,11 +135,62 @@ const groups=[
 const keys=groups.flatMap(g=>g.rows.map(r=>r[0]));const defaults={sleep:63,meals:7,chores:2,transit:4,school:35,homework:10,sat:2,college:2,robotics:8,ski:6,gym:4,music:2,friends:12,screen:5};
 function valid(n){return Number.isFinite(n)&&n>=0&&n<=168}
 function fromFragment(){let f=location.hash.slice(1);if(!f.startsWith('v1='))return null;let nums=f.slice(3).split(',').map(Number);return nums.length===keys.length&&nums.every(valid)?Object.fromEntries(keys.map((k,i)=>[k,nums[i]])):null}
-function fromStorage(){try{const raw=JSON.parse(localStorage.getItem('week-budget-v1'));return raw&&keys.every(k=>valid(raw[k]))?raw:null}catch{return null}}
-let starting=fromFragment()||defaults;let values={...(fromFragment()||fromStorage()||defaults)};
+const fragment=fromFragment();
+const storageKey=fragment?'week-budget-v1:'+keys.map(k=>fragment[k]).join(','):'week-budget-v1';
+function fromStorage(){try{const raw=JSON.parse(localStorage.getItem(storageKey));return raw&&keys.every(k=>valid(raw[k]))?raw:null}catch{return null}}
+let starting=fragment||defaults;let values={...(fromStorage()||starting)};
 const el=id=>document.getElementById(id);const fmt=n=>new Intl.NumberFormat('en-US',{maximumFractionDigits:2}).format(n);
-for(const g of groups){let section=document.createElement('section');section.className='group';let title=document.createElement('h3');title.innerHTML='<span class="dot" style="background:'+g.color+'"></span>'+g.title;let total=document.createElement('output');title.append(total);g.total=total;section.append(title);for(const [key,label] of g.rows){let row=document.createElement('div');row.className='row';let l=document.createElement('label');l.htmlFor=key;l.textContent=label;let input=document.createElement('input');input.id=key;input.type='number';input.min='0';input.max='168';input.step='0.5';input.inputMode='decimal';input.value=values[key];input.setAttribute('aria-label',label+' hours per week');input.addEventListener('input',()=>{let n=Number(input.value);values[key]=valid(n)?n:0;update()});input.addEventListener('change',()=>{input.value=values[key]});row.append(l,input);section.append(row)}el('groups').append(section)}
-function update(){const total=keys.reduce((s,k)=>s+values[k],0);const left=168-total;el('planned').textContent=fmt(total);el('remainingLabel').textContent=left<0?'Hours over':'Hours left';el('remaining').textContent=fmt(Math.abs(left));el('remaining').className=left<0?'bad':'good';el('guidance').textContent=left<0?'This plan is '+fmt(-left)+' hours over budget. Look for overlap, seasonal commitments, or time you can reduce.':left===0?'Your week fits exactly, but there is no buffer.':'You have '+fmt(left)+' hours for unplanned activities, transitions or rest.';el('guidance').className='status '+(left<0?'bad':'good');el('bar').replaceChildren();el('legend').replaceChildren();const denominator=Math.max(168,total);for(const g of groups){const n=g.rows.reduce((s,[k])=>s+values[k],0);g.total.textContent=fmt(n)+' h';const seg=document.createElement('span');seg.style.width=(100*n/denominator)+'%';seg.style.background=g.color;seg.title=g.title+': '+fmt(n)+' hours';el('bar').append(seg);const item=document.createElement('span');const dot=document.createElement('i');dot.className='dot';dot.style.background=g.color;item.append(dot,document.createTextNode(g.title+' '+fmt(n)+'h'));el('legend').append(item)}try{localStorage.setItem('week-budget-v1',JSON.stringify(values))}catch{}}
+
+const H=168;
+const percent=n=>fmt(n/H*100)+'%';
+const bars=new Map();
+const node=(tag,cls,txt)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n};
+for(const g of groups){
+  const section=node('section','group'),title=node('h3');
+  const dot=node('span','dot');dot.style.background=g.color;
+  title.append(dot,document.createTextNode(g.title));
+  const total=node('output');title.append(total);g.total=total;section.append(title);
+  section.append(node('div','group-desc','Each activity’s share of the whole week'));
+  for(const [key,label] of g.rows){
+    const row=node('div','row'),info=node('div','row-info'),l=node('label',null,label);
+    l.htmlFor=key;
+    const track=node('div','track'),fill=node('span');fill.style.background=g.color;track.append(fill);bars.set(key,fill);
+    track.setAttribute('aria-hidden','true');info.append(l,track);
+    const input=node('input');input.id=key;input.type='number';input.min='0';input.max='168';input.step='0.5';input.inputMode='decimal';input.value=values[key];
+    input.setAttribute('aria-label',label+' hours per week');
+    input.addEventListener('input',()=>{const n=Number(input.value);values[key]=valid(n)?n:0;update()});
+    input.addEventListener('change',()=>{input.value=values[key]});
+    const wrap=node('div','inputwrap');wrap.append(input,node('span',null,'h'));row.append(info,wrap);section.append(row)
+  }
+  el('groups').append(section)
+}
+function update(){
+  const total=keys.reduce((sum,k)=>sum+values[k],0);const left=H-total;const scale=Math.max(H,total);
+  const over=Math.max(0,-left),limit=H/scale*100;
+  el('planned').textContent=fmt(total);el('plannedDetail').textContent=percent(total)+' of week';
+  el('remainingLabel').textContent=left<0?'Over budget':'Hours left';el('remaining').textContent=fmt(Math.abs(left));
+  el('remaining').className=left<0?'bad':'good';el('remainingDetail').textContent=left<0?'Needs adjustment':left===0?'No buffer':'Unallocated time';
+  el('budgetState').textContent=left<0?'▲ Over budget':left===0?'● Exactly full':'✓ Fits the week';
+  el('budgetState').className='pill '+(left<0?'bad':'good');
+  el('guidance').textContent=left<0?'This plan is '+fmt(over)+' hours over budget. The striped area shows the extra planned time beyond 168 hours.':left===0?'Your week fits exactly, but there is no buffer.':'You have '+fmt(left)+' unallocated hours for transitions, downtime or other activities.';
+  el('guidance').className='status '+(left<0?'bad':'good');
+  el('meterNote').textContent=fmt(total)+' planned · '+percent(total)+' of budget';
+  el('bar').replaceChildren();el('legend').replaceChildren();
+  el('limitLabel').style.left=limit+'%';el('limitMarker').style.left=limit+'%';
+  el('overflow').hidden=over===0;el('overflow').style.left=limit+'%';el('overflow').style.width=(100-limit)+'%';
+  el('scaleEnd').textContent=fmt(scale)+' h';
+  el('bar').setAttribute('aria-label','Weekly allocation: '+fmt(total)+' planned, '+fmt(over)+' over 168 hours');
+  for(const g of groups){
+    const n=g.rows.reduce((sum,[k])=>sum+values[k],0);g.total.textContent=fmt(n)+' h';
+    const seg=node('span');seg.style.width=(100*n/scale)+'%';seg.style.background=g.color;seg.title=g.title+': '+fmt(n)+' hours';el('bar').append(seg);
+    const card=node('div','breakdown-card'),label=node('div','label'),dot=node('span','dot');dot.style.background=g.color;label.append(dot,document.createTextNode(g.title));
+    const amount=node('div','cat-total');amount.append(document.createTextNode(fmt(n)+' '),node('small',null,'h'));
+    const sub=node('div','cat-sub',percent(n)+' of the week'),track=node('div','track'),fill=node('span');fill.style.background=g.color;fill.style.width=Math.min(100,100*n/H)+'%';track.append(fill);
+    card.append(label,amount,sub,track);el('legend').append(card);
+    for(const [k] of g.rows)bars.get(k).style.width=Math.min(100,100*values[k]/H)+'%'
+  }
+  try{localStorage.setItem(storageKey,JSON.stringify(values))}catch{}
+}
 function replace(v){values={...v};for(const k of keys)el(k).value=values[k];update()}
 el('reset').onclick=()=>{replace(starting);el('feedback').textContent='Starting plan restored.'};
 el('clear').onclick=()=>{replace(Object.fromEntries(keys.map(k=>[k,0])));el('feedback').textContent='All estimates cleared.'};
