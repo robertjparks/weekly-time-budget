@@ -134,6 +134,49 @@ button:focus-visible{outline:3px solid #78bcab;outline-offset:3px}
 .classification-legend b.fixed-tag{background:#e5e9ed;color:#3e5062}
 @media(max-width:600px){.disc-metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:12px 0 15px}.disc-stat{padding:11px 9px}.disc-head h2{font-size:1.32rem}.disc-head p{font-size:.8rem}.disc-list{grid-template-columns:1fr}.classification{min-height:40px;padding:8px 9px}.disc-stat .detail{font-size:.68rem}}
 
+
+/* Ranked choices: one denominator for the distribution, another for the constraint. */
+.flex-breakdown{margin-top:18px;border-top:1px solid #dce5dc;padding-top:17px}
+.flex-breakdown h3{margin:0 0 4px;letter-spacing:-.025em;font-size:1.16rem}
+.flex-breakdown .explain{margin:0 0 12px;color:#536c59;font-size:.78rem;max-width:740px}
+.disc-list{display:block;padding:0;margin:0;border-top:0}
+.disc-list .disc-item{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(44px,.5fr) minmax(72px,.63fr) minmax(72px,.63fr);gap:5px 11px;align-items:center;padding:10px 2px;border-bottom:1px solid #e0e9e0}
+.disc-list .disc-item:last-child{border-bottom:0}
+.disc-list .disc-header{padding:6px 2px 8px;border-bottom:1px solid #cddccd;color:#516f59;font-weight:750;font-size:.69rem;line-height:1.13}
+.disc-header>span:not(:first-child){text-align:right}
+.disc-item .disc-name{font-size:.87rem;font-weight:700;gap:7px;overflow-wrap:anywhere}
+.disc-name .rank{font-size:.73rem;font-weight:700;color:#6b806f;display:inline-block;min-width:17px;flex:none}
+.disc-list .disc-num,.disc-pct,.disc-of-budget{font-size:.87rem;font-weight:760;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.disc-pct{color:#266143}.disc-of-budget{color:#536e5a;font-weight:620}
+.disc-list .disc-item .track{grid-column:1/-1;background:#e4ede4;height:7px}
+.disc-list .disc-item:first-of-type .track{height:7px}
+.disc-list .disc-item .track span{transition:width .18s}
+.whatif{margin-top:19px;border:1px solid #c4dbc8;border-radius:17px;background:#eaf3e9;padding:16px}
+.whatif h3{margin:0 0 4px;font-size:1.2rem;letter-spacing:-.035em}
+.whatif .intro{font-size:.8rem;color:#486951;margin:0 0 12px}
+.whatif-controls{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px}
+.whatif label{display:block;font-size:.75rem;font-weight:730;color:#385e43;margin-bottom:5px}
+.whatif select,.whatif input[type=number]{width:100%;font:inherit;font-size:1rem;min-height:44px;border:1px solid #bed0c0;background:#fff;border-radius:10px;color:var(--ink);font-weight:650;padding:9px}
+.whatif select:focus-visible,.whatif input:focus-visible{outline:3px solid #78bcab;outline-offset:1px}
+.whatif .sliderwrap{grid-column:1/-1}
+.whatif .sliderwrap label{display:flex;justify-content:space-between;gap:5px}
+.whatif .sliderwrap label span{font-variant-numeric:tabular-nums;font-weight:700}
+.whatif input[type=range]{width:100%;accent-color:#19634e;margin:0;min-height:28px}
+.whatif .range-captions{display:flex;justify-content:space-between;font-size:.71rem;color:#55745c}
+.whatif-results{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:13px 0 10px}
+.whatif-result{border:1px solid #d4e1d3;background:#fff;border-radius:11px;padding:12px 9px;min-width:0}
+.whatif-result strong{display:block;font-size:clamp(1.5rem,4vw,2.15rem);line-height:1;font-weight:800;letter-spacing:-.055em;font-variant-numeric:tabular-nums}
+.whatif-result small{display:block;color:#59735f;font-size:.68rem;font-weight:750;margin:0 0 6px;line-height:1.2}
+.whatif-result .bad{color:#aa3b30}.whatif-result .good{color:#16704d}
+.whatif-result .caption{color:#64806a;font-size:.67rem;line-height:1.2;margin-top:6px}
+.whatif .scenario-caption{color:#2e513c;font-size:.83rem;line-height:1.45;margin:13px 0 10px}
+.whatif .whatif-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.whatif .whatif-actions button{min-height:44px}
+.whatif .whatif-actions button:disabled{opacity:.5;cursor:default}
+.whatif .preview-notice{font-size:.72rem;color:#5a7660}
+.whatif[hidden]{display:none}
+@media(max-width:600px){.flex-breakdown{padding-top:13px;margin-top:13px}.disc-list .disc-item{grid-template-columns:minmax(0,1.3fr) 37px minmax(49px,.58fr) minmax(51px,.58fr);gap:5px 7px;padding:9px 0}.disc-list .disc-header{font-size:.62rem}.disc-item .disc-name{font-size:.76rem;gap:4px;line-height:1.2}.disc-name .rank{font-size:.66rem;min-width:12px}.disc-name .dot{width:8px;height:8px}.disc-list .disc-num,.disc-pct,.disc-of-budget{font-size:.76rem}.whatif{padding:13px;margin-top:14px}.whatif-controls{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:8px}.whatif-results{gap:5px}.whatif-result{padding:9px 6px}.whatif-result strong{font-size:clamp(1.25rem,6vw,1.75rem)}.whatif-result small,.whatif-result .caption{font-size:.62rem}}
+
 </style>
 </head><body><main>
 <header>
@@ -163,7 +206,27 @@ button:focus-visible{outline:3px solid #78bcab;outline-offset:3px}
   <div class="meter"><div class="limit-label" id="discLimitLabel"></div><div class="bar" id="discBar" aria-label="Discretionary allocation"></div><div class="overflow" id="discOverflow" hidden></div><div class="limit-marker" id="discLimitMarker"></div></div>
   <div class="axis"><span>0 h</span><span id="discScaleEnd"></span></div>
   <p class="status" id="discGuidance" aria-live="polite"></p>
-  <div class="disc-list" id="discList" aria-label="Flexible activities breakdown"></div>
+  <div class="flex-breakdown" aria-label="Ranked discretionary activities">
+    <h3>Where does flexible time go?</h3>
+    <p class="explain">Ranked by hours. <b>% of planned</b> compares activities with all flexible hours you’ve assigned. <b>% of budget</b> compares each with the discretionary hours you actually have. These can add to more than 100% when you are over budget.</p>
+    <div class="disc-list" id="discList" aria-label="Flexible activities breakdown"></div>
+  </div>
+  <section class="whatif" id="whatIf" aria-label="What-if time reduction calculator">
+    <h3>What if you did a little less?</h3>
+    <p class="intro">Try reducing a flexible activity to see what it opens up. This preview never changes your plan until you apply it.</p>
+    <div class="whatif-controls">
+      <div><label for="whatIfActivity">Activity</label><select id="whatIfActivity"></select></div>
+      <div><label for="whatIfNumber">New weekly hours</label><input id="whatIfNumber" type="number" min="0" max="168" step="0.5" inputmode="decimal"></div>
+      <div class="sliderwrap"><label for="whatIfHours">Try a new amount <span id="whatIfCurrent"></span></label><input id="whatIfHours" type="range" min="0" max="168" step="0.5"><div class="range-captions"><span>0 h</span><span id="whatIfMax"></span></div></div>
+    </div>
+    <div class="whatif-results" aria-live="polite">
+      <div class="whatif-result"><small>Hours freed</small><strong class="good" id="whatIfFreed"></strong><div class="caption">From this activity</div></div>
+      <div class="whatif-result"><small id="whatIfBalanceLabel">Still over budget</small><strong id="whatIfBalance"></strong><div class="caption" id="whatIfBalanceDetail"></div></div>
+      <div class="whatif-result"><small>Discretionary hours free</small><strong class="good" id="whatIfFree"></strong><div class="caption">After all planned activities</div></div>
+    </div>
+    <p class="scenario-caption" id="whatIfCaption"></p>
+    <div class="whatif-actions"><button type="button" class="primary" id="whatIfApply">Apply reduction</button><button type="button" id="whatIfReset">Reset preview</button><span class="preview-notice" id="whatIfNotice" aria-live="polite">Preview only until applied.</span></div>
+  </section>
 </section>
 <section class="panel" aria-label="Category breakdown"><h2>Where the hours go</h2><p class="note">Each category as a share of the 168 available hours.</p><div class="breakdown" id="legend"></div></section>
 <section class="panel">
@@ -215,6 +278,8 @@ const el=id=>document.getElementById(id);const fmt=n=>new Intl.NumberFormat('en-
 const H=168;
 const percent=n=>fmt(n/H*100)+'%';
 const bars=new Map();const toggles=new Map();
+const pct1=(n,d)=>d>0?new Intl.NumberFormat('en-US',{maximumFractionDigits:1,minimumFractionDigits:1}).format(n/d*100)+'%':'—';
+let whatIfKey=null,whatIfTarget=null,whatIfBaseline=null,whatIfOptions=[],whatIfBudget=0,whatIfPlanned=0,whatIfDeficit=0;
 const node=(tag,cls,txt)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n};
 for(const g of groups){
   const section=node('section','group'),title=node('h3');
@@ -238,6 +303,46 @@ for(const g of groups){
   }
   el('groups').append(section)
 }
+function renderWhatIf(syncInputs=true){
+  const a=whatIfOptions.find(x=>x.key===whatIfKey);if(!a)return;
+  const current=values[a.key];whatIfTarget=Math.min(current,Math.max(0,Number.isFinite(whatIfTarget)?whatIfTarget:current));
+  if(syncInputs){el('whatIfNumber').value=whatIfTarget;el('whatIfHours').value=whatIfTarget}
+  el('whatIfCurrent').textContent=fmt(current)+' h → '+fmt(whatIfTarget)+' h';
+  el('whatIfMax').textContent=fmt(current)+' h (current)';
+  const freed=current-whatIfTarget,after=whatIfPlanned-freed,balance=whatIfBudget-after,weekDeficit=whatIfDeficit+Math.max(0,-balance);
+  el('whatIfFreed').textContent=fmt(freed)+' h';
+  el('whatIfBalanceLabel').textContent=balance<0?'Still over budget':balance===0?'Budget balanced':'Room in budget';
+  el('whatIfBalance').textContent=fmt(Math.abs(balance))+' h';
+  el('whatIfBalance').className=balance<0?'bad':'good';
+  const before=whatIfBudget-whatIfPlanned;
+  el('whatIfBalanceDetail').textContent=before<0?'Was '+fmt(-before)+' h over':'Was '+fmt(before)+' h free';
+  el('whatIfFree').textContent=fmt(Math.max(0,balance))+' h';
+  el('whatIfCaption').textContent=(freed===0?'No reduction selected yet.':'Reducing '+a.label+' by '+fmt(freed)+' hours '+(balance<0?'absorbs part of the existing overcommitment; you still need to free '+fmt(-balance)+' more discretionary hours.':balance===0?'makes flexible commitments fit exactly, with no buffer.':'leaves '+fmt(balance)+' discretionary hours unallocated.'))+(whatIfDeficit>0?' Fixed commitments alone remain '+fmt(whatIfDeficit)+' hours over the whole week; the total plan is still '+fmt(weekDeficit)+' hours over.':'');
+  el('whatIfApply').disabled=freed<=0;el('whatIfReset').disabled=freed<=0;
+}
+function setWhatIfSelection(key,preview=true){
+  const a=whatIfOptions.find(x=>x.key===key);if(!a)return;
+  whatIfKey=key;whatIfBaseline=values[key];whatIfTarget=preview?Math.max(0,values[key]-Math.min(10,values[key])):values[key];
+  el('whatIfActivity').value=key;el('whatIfNumber').max=values[key];el('whatIfHours').max=values[key];renderWhatIf()
+}
+function updateWhatIf(flexible,budget,planned,deficit){
+  whatIfOptions=flexible.filter(a=>a.hours>0);whatIfBudget=budget;whatIfPlanned=planned;whatIfDeficit=deficit;
+  const section=el('whatIf'),select=el('whatIfActivity');section.hidden=!whatIfOptions.length;
+  if(!whatIfOptions.length){whatIfKey=null;whatIfTarget=null;whatIfBaseline=null;return}
+  select.replaceChildren();
+  for(const a of whatIfOptions){const option=node('option',null,a.label+' ('+fmt(a.hours)+' h)');option.value=a.key;select.append(option)}
+  if(!whatIfOptions.some(a=>a.key===whatIfKey)){setWhatIfSelection(whatIfOptions[0].key);return}
+  select.value=whatIfKey;
+  if(whatIfBaseline!==values[whatIfKey]){whatIfBaseline=values[whatIfKey];whatIfTarget=Math.min(whatIfTarget,whatIfBaseline)}
+  el('whatIfNumber').max=whatIfBaseline;el('whatIfHours').max=whatIfBaseline;renderWhatIf()
+}
+const previewNotice=()=>{el('whatIfNotice').textContent='Preview only until applied.'};
+el('whatIfActivity').addEventListener('change',()=>{previewNotice();setWhatIfSelection(el('whatIfActivity').value)});
+el('whatIfHours').addEventListener('input',()=>{previewNotice();whatIfTarget=Number(el('whatIfHours').value);renderWhatIf()});
+el('whatIfNumber').addEventListener('input',()=>{previewNotice();const n=Number(el('whatIfNumber').value);if(!Number.isFinite(n)||el('whatIfNumber').value==='')return;whatIfTarget=n;renderWhatIf(false);el('whatIfHours').value=whatIfTarget});
+el('whatIfNumber').addEventListener('change',()=>renderWhatIf());
+el('whatIfReset').onclick=()=>{previewNotice();setWhatIfSelection(whatIfKey,false)};
+el('whatIfApply').onclick=()=>{if(!whatIfKey||fixed[whatIfKey])return;const key=whatIfKey,n=whatIfTarget;if(!valid(n)||n>=values[key])return;values[key]=n;el(key).value=n;whatIfBaseline=n;whatIfTarget=n;update();el('whatIfNotice').textContent='Applied. Your plan has been updated.';el('feedback').textContent='Reduction applied to your plan.'};
 function updateDiscretionary(){
   const fixedTotal=keys.reduce((sum,k)=>sum+(fixed[k]?values[k]:0),0);
   const flexible=groups.flatMap(g=>g.rows.filter(([k])=>!fixed[k]).map(([k,label])=>({key:k,label,color:g.color,hours:values[k]}))).sort((a,b)=>b.hours-a.hours);
@@ -257,12 +362,18 @@ function updateDiscretionary(){
   el('discGuidance').className='status '+(balance<0||deficit>0?'bad':'good');
   const bar=el('discBar'),list=el('discList');bar.replaceChildren();list.replaceChildren();
   bar.setAttribute('aria-label','Discretionary allocation: '+fmt(planned)+' planned, '+fmt(budget)+' available, '+fmt(Math.max(0,-balance))+' over');
-  for(const a of flexible){
+  if(flexible.length){
+    const header=node('div','disc-item disc-header');header.append(node('span',null,'Activity'),node('span',null,'Hours'),node('span',null,'% planned'),node('span',null,'% budget'));list.append(header)
+  }
+  for(const [rank,a] of flexible.entries()){
     if(a.hours>0){const seg=node('span');seg.style.width=(100*a.hours/scale)+'%';seg.style.background=a.color;seg.title=a.label+': '+fmt(a.hours)+' hours';bar.append(seg)}
-    const item=node('div','disc-item'),label=node('div','disc-name'),dot=node('span','dot');dot.style.background=a.color;label.append(dot,document.createTextNode(a.label));
-    const amount=node('div','disc-num',fmt(a.hours)+' h'),track=node('div','track'),fill=node('span');fill.style.width=(100*a.hours/scale)+'%';fill.style.background=a.color;track.append(fill);item.append(label,amount,track);list.append(item)
+    const item=node('div','disc-item'),label=node('div','disc-name'),dot=node('span','dot');dot.style.background=a.color;label.append(node('span','rank',String(rank+1)+'.'),dot,document.createTextNode(a.label));
+    const amount=node('div','disc-num',fmt(a.hours)+' h'),share=node('div','disc-pct',pct1(a.hours,planned)),ofBudget=node('div','disc-of-budget',pct1(a.hours,budget));
+    share.setAttribute('aria-label','Share of planned flexible time: '+pct1(a.hours,planned));ofBudget.setAttribute('aria-label','Share of available discretionary budget: '+pct1(a.hours,budget));
+    const track=node('div','track'),fill=node('span');fill.style.width=(planned>0?100*a.hours/planned:0)+'%';fill.style.background=a.color;track.setAttribute('aria-hidden','true');track.append(fill);item.append(label,amount,share,ofBudget,track);list.append(item)
   }
   if(!flexible.length)list.append(node('div','note','No flexible activities. Tap a fixed label below to reclassify one.'));
+  updateWhatIf(flexible,budget,planned,deficit);
   for(const k of keys){const t=toggles.get(k);t.textContent=fixed[k]?'Fixed':'Flexible';t.className='classification'+(fixed[k]?' is-fixed':'');t.setAttribute('aria-pressed',String(fixed[k]))}
 }
 function update(){
@@ -293,7 +404,7 @@ function update(){
   updateDiscretionary();
   try{localStorage.setItem(storageKey,JSON.stringify({values,fixed}))}catch{}
 }
-function replace(v,f=fixed){values={...v};fixed={...f};for(const k of keys)el(k).value=values[k];update()}
+function replace(v,f=fixed){values={...v};fixed={...f};whatIfKey=null;whatIfTarget=null;whatIfBaseline=null;previewNotice();for(const k of keys)el(k).value=values[k];update()}
 el('reset').onclick=()=>{replace(starting,startingFixed);el('feedback').textContent='Starting plan restored.'};
 el('clear').onclick=()=>{replace(Object.fromEntries(keys.map(k=>[k,0])));el('feedback').textContent='All estimates cleared.'};
 el('share').onclick=async()=>{const flags=encodeFixed(fixed);const url=location.href.split('#')[0]+'#v1='+keys.map(k=>values[k]).join(',')+(flags===encodeFixed(fixedDefaults)?'':'&fixed='+flags);try{await navigator.clipboard.writeText(url);el('feedback').textContent='Plan link copied.'}catch{window.prompt('Copy this plan link:',url)}};
