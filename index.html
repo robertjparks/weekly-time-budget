@@ -177,10 +177,40 @@ button:focus-visible{outline:3px solid #78bcab;outline-offset:3px}
 .whatif[hidden]{display:none}
 @media(max-width:600px){.flex-breakdown{padding-top:13px;margin-top:13px}.disc-list .disc-item{grid-template-columns:minmax(0,1.3fr) 37px minmax(49px,.58fr) minmax(51px,.58fr);gap:5px 7px;padding:9px 0}.disc-list .disc-header{font-size:.62rem}.disc-item .disc-name{font-size:.76rem;gap:4px;line-height:1.2}.disc-name .rank{font-size:.66rem;min-width:12px}.disc-name .dot{width:8px;height:8px}.disc-list .disc-num,.disc-pct,.disc-of-budget{font-size:.76rem}.whatif{padding:13px;margin-top:14px}.whatif-controls{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:8px}.whatif-results{gap:5px}.whatif-result{padding:9px 6px}.whatif-result strong{font-size:clamp(1.25rem,6vw,1.75rem)}.whatif-result small,.whatif-result .caption{font-size:.62rem}}
 
+
+/* Five categories and a visibly incomplete estimate. */
+.breakdown{grid-template-columns:repeat(5,minmax(0,1fr))}
+.family-estimate-note{font-size:.72rem;color:#6a795d;line-height:1.4;margin:7px 0 2px;padding:8px 10px;background:#eef4e8;border-radius:8px}
+.family-estimate-note.pending{background:#fff3dc;color:#875817}
+.incomplete-note{font-size:.8rem;line-height:1.4;color:#f7deb2;background:#594f34;border:1px solid #d8b87844;border-radius:10px;margin:12px 0 0;padding:9px 11px}
+.incomplete-note[hidden]{display:none}
+.disc-item.unestimated .disc-name,.disc-item.unestimated .disc-num,.disc-item.unestimated .disc-pct,.disc-item.unestimated .disc-of-budget{color:#71806f;font-weight:550}
+.disc-item.unestimated .disc-num{font-size:.7rem;white-space:normal}
+.group.family-group{background:#f6f9f2;border-color:#d6e2d0}
+@media(max-width:920px){.breakdown{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){.breakdown{grid-template-columns:repeat(2,minmax(0,1fr))}.breakdown-card:last-child{grid-column:1/-1}}
+
+
+/* Legend immediately below each proportional chart. */
+.meter-key{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px 12px;margin:11px 0 0;padding:10px 0 0;border-top:1px solid #ffffff25}
+.meter-key-entry{display:grid;grid-template-columns:12px minmax(0,1fr) auto;align-items:center;gap:5px;font-size:.72rem;line-height:1.25;color:#cee0db;min-width:0}
+.key-swatch{display:block;width:11px;height:11px;border-radius:3px;border:1px solid #ffffff25}
+.key-stripes{background:repeating-linear-gradient(135deg,#72423a 0,#72423a 3px,#f0ad98 3px,#f0ad98 6px)!important}
+.key-hours{white-space:nowrap;font-weight:750;font-variant-numeric:tabular-nums;color:#f2f8f5}
+.discretionary .meter-key{border-top-color:#dce6db}
+.discretionary .meter-key-entry{color:#526e59}
+.discretionary .key-hours{color:#254834}
+.discretionary .key-swatch{border-color:#78977940}
+.meter-key-entry.key-over{color:#ffd1c3}.meter-key-entry.key-over .key-hours{color:#ffd1c3}
+.discretionary .meter-key-entry.key-over,.discretionary .meter-key-entry.key-over .key-hours{color:#a4372d}
+.meter-key-label{margin:8px 0 0;font-size:.69rem;color:#aac4bd;line-height:1.35}
+.discretionary .meter-key-label{color:#637f69}
+@media(max-width:600px){.meter-key{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 10px}.meter-key-entry{font-size:.67rem;grid-template-columns:10px minmax(0,1fr) auto;gap:4px}.key-swatch{width:10px;height:10px}.meter-key-label{font-size:.68rem}}
+
 </style>
 </head><body><main>
 <header>
-  <div><div class="eyebrow">A little math for a better week</div><h1>Make your week<br>add up.</h1><p class="lead">There are only 168 hours in a week. Adjust your estimates to make room for the things that matter, without double-counting overlapping commitments.</p></div>
+  <div><div class="eyebrow">A little math for a better week</div><h1>Make your week<br>add up.</h1><p class="lead">There are 168 hours in a week. Your numbers are a plan, not a record of how you actually spent your time. Adjust estimates, make room for what matters to you, and avoid double-counting overlapping commitments.</p></div>
 </header>
 <section class="panel hero" aria-label="Your weekly time budget">
   <div class="hero-title"><div class="eyebrow">The 168-hour budget</div><div class="pill" id="budgetState">Calculating…</div></div>
@@ -192,10 +222,11 @@ button:focus-visible{outline:3px solid #78bcab;outline-offset:3px}
   <div class="meter-top"><span>Hours allocated</span><span id="meterNote">0 hours planned</span></div>
   <div class="meter"><div class="limit-label" id="limitLabel">168 h limit</div><div class="bar" id="bar" aria-label="Weekly allocation"></div><div class="overflow" id="overflow" hidden></div><div class="limit-marker" id="limitMarker"></div></div>
   <div class="axis"><span>0 h</span><span id="scaleEnd">168 h</span></div>
-  <p id="guidance" class="status" aria-live="polite"></p>
+  <div id="weeklyMeterKey" class="meter-key" aria-label="Weekly allocation chart color key"></div><p class="meter-key-label">Colors show activity categories. Stripes overlay the hours beyond the 168-hour limit; they are not a separate activity.</p>
+  <p id="guidance" class="status" aria-live="polite"></p><p class="incomplete-note" id="estimateWarning" hidden>Family time has not been estimated yet. The totals currently count it as zero; they are incomplete until you enter an estimate.</p>
 </section>
 <section class="panel discretionary" aria-label="Discretionary time budget">
-  <div class="disc-head"><div><div class="eyebrow">After essential commitments</div><h2>Discretionary time</h2><p>Remove the time you consider fixed; use the remaining hours for choices and flexibility.</p></div></div>
+  <div class="disc-head"><div><div class="eyebrow">After essential commitments</div><h2>Discretionary time</h2><p>Subtract the commitments that are fixed for this week. Use the remaining hours for choices and flexibility. Fixed doesn’t mean more important; it means you are not planning to change it right now.</p></div></div>
   <div class="disc-metrics">
     <div class="disc-stat"><small>Fixed commitments</small><strong id="fixedTotal">0</strong><span> h</span><div class="detail">Inelastic hours</div></div>
     <div class="disc-stat available"><small>Discretionary budget</small><strong id="discAvailable">168</strong><span> h</span><div class="detail">168 hours minus fixed time</div></div>
@@ -205,6 +236,7 @@ button:focus-visible{outline:3px solid #78bcab;outline-offset:3px}
   <div class="meter-top"><span>Flexible allocation only</span><span id="discMeterNote"></span></div>
   <div class="meter"><div class="limit-label" id="discLimitLabel"></div><div class="bar" id="discBar" aria-label="Discretionary allocation"></div><div class="overflow" id="discOverflow" hidden></div><div class="limit-marker" id="discLimitMarker"></div></div>
   <div class="axis"><span>0 h</span><span id="discScaleEnd"></span></div>
+  <div id="discMeterKey" class="meter-key" aria-label="Discretionary allocation chart color key"></div><p class="meter-key-label">The same category colors show flexible activities only. Stripes mark planned hours beyond your discretionary limit.</p>
   <p class="status" id="discGuidance" aria-live="polite"></p>
   <div class="flex-breakdown" aria-label="Ranked discretionary activities">
     <h3>Where does flexible time go?</h3>
@@ -212,8 +244,8 @@ button:focus-visible{outline:3px solid #78bcab;outline-offset:3px}
     <div class="disc-list" id="discList" aria-label="Flexible activities breakdown"></div>
   </div>
   <section class="whatif" id="whatIf" aria-label="What-if time reduction calculator">
-    <h3>What if you did a little less?</h3>
-    <p class="intro">Try reducing a flexible activity to see what it opens up. This preview never changes your plan until you apply it.</p>
+    <h3>Try a different choice.</h3>
+    <p class="intro">Try reducing a flexible activity to see what it opens up for something else. This is a preview, not a recommendation; it never changes your plan until you apply it.</p>
     <div class="whatif-controls">
       <div><label for="whatIfActivity">Activity</label><select id="whatIfActivity"></select></div>
       <div><label for="whatIfNumber">New weekly hours</label><input id="whatIfNumber" type="number" min="0" max="168" step="0.5" inputmode="decimal"></div>
@@ -231,15 +263,15 @@ button:focus-visible{outline:3px solid #78bcab;outline-offset:3px}
 <section class="panel" aria-label="Category breakdown"><h2>Where the hours go</h2><p class="note">Each category as a share of the 168 available hours.</p><div class="breakdown" id="legend"></div></section>
 <section class="panel">
   <div class="panel-head"><div><div class="eyebrow">Adjust your plan</div><h2>Hours per activity</h2></div><p class="note">Enter hours per week. For repeated activities, multiply hours per session by sessions per week.</p></div>
-  <div class="classification-legend"><span><b class="fixed-tag">Fixed</b> Inelastic, subtracted from the week first</span><span><b>Flexible</b> Allocated from discretionary time</span><span>Tap a label to reclassify any activity.</span></div>
+  <div class="classification-legend"><span><b class="fixed-tag">Fixed</b> Inelastic, subtracted from the week first</span><span><b>Flexible</b> Allocated from discretionary time</span><span>Tap a label to reclassify any activity. Decide what is fixed for your own week.</span></div>
   <div class="grid" id="groups"></div>
   <div class="buttons"><button class="primary" id="share">Copy link to this plan</button><button id="reset">Reset to starting plan</button><button id="clear">Clear all hours</button></div>
   <p id="feedback" class="status" aria-live="polite"></p><p class="note">The calculator runs entirely in your browser. Changes are saved on this device. Links include the numbers in the URL fragment; only send them to people you want to see your plan.</p>
 </section>
 <section class="panel"><h2>Make it realistic</h2><div class="conversation">
-  <div class="prompt"><b>01 · Check the week</b>Which activities are seasonal or only happen some weeks?</div>
+  <div class="prompt"><b>01 · Check the week</b>Which activities are seasonal or only happen some weeks? Track one actual week to see whether your estimates match.</div>
   <div class="prompt"><b>02 · Count each hour once</b>Which activities happen simultaneously? Include transit and transitions.</div>
-  <div class="prompt"><b>03 · Keep the essentials</b>What could you change to make the plan fit before cutting sleep?</div>
+  <div class="prompt"><b>03 · Keep the essentials</b>What matters most to you? Try a few tradeoffs without cutting sleep, and check in after a week.</div>
 </div></section>
 </main><script>
 
@@ -248,31 +280,39 @@ const groups=[
 {title:'Health & essentials',color:'#238567',rows:[['sleep','Sleep'],['meals','Eating'],['chores','Laundry & cleanup'],['transit','Transit']]},
 {title:'School & future',color:'#2861a2',rows:[['school','School'],['homework','Schoolwork'],['sat','SAT preparation'],['college','College preparation']]},
 {title:'Activities & training',color:'#aa711b',rows:[['robotics','Robotics'],['ski','XC skiing'],['gym','Gym'],['music','Music practice / lessons / band']]},
-{title:'Social & leisure',color:'#7d58a5',rows:[['friends','Hanging out'],['screen','Scrolling / games']]}
+{title:'Social & leisure',color:'#7d58a5',rows:[['friends','Hanging out'],['screen','Scrolling / games']]},
+{title:'Family',color:'#4b786b',rows:[['family','Family time']]}
 ];
-const keys=groups.flatMap(g=>g.rows.map(r=>r[0]));const defaults={sleep:63,meals:7,chores:2,transit:4,school:35,homework:10,sat:2,college:2,robotics:8,ski:6,gym:4,music:2,friends:12,screen:5};
+const keys=groups.flatMap(g=>g.rows.map(r=>r[0])),legacyKeys=keys.slice(0,-1);const defaults={sleep:63,meals:7,chores:2,transit:4,school:35,homework:10,sat:2,college:2,robotics:8,ski:6,gym:4,music:2,friends:12,screen:5,family:0};
 function valid(n){return Number.isFinite(n)&&n>=0&&n<=168}
 const fixedDefaults=Object.fromEntries(keys.map(k=>[k,['sleep','meals','chores','transit','school','homework','music'].includes(k)]));
 const encodeFixed=f=>keys.map(k=>f[k]?'1':'0').join('');
 function fromFragment(){
   const parts=location.hash.slice(1).split('&');const f=parts[0];if(!f.startsWith('v1='))return null;
   const inputs=f.slice(3).split(',');const nums=inputs.map(Number);
-  if(nums.length!==keys.length||inputs.some(x=>x.trim()==='')||!nums.every(valid))return null;
+  if(![legacyKeys.length,keys.length].includes(nums.length)||inputs.some(x=>x.trim()==='')||!nums.every(valid))return null;
+  const planValues={...defaults,...Object.fromEntries(keys.slice(0,nums.length).map((k,i)=>[k,nums[i]]))};
   const flagPart=parts.find(p=>p.startsWith('fixed='));const flags=flagPart?flagPart.slice(6):'';
-  const explicitFlags=flags.length===keys.length&&/^[01]+$/.test(flags);
-  return {values:Object.fromEntries(keys.map((k,i)=>[k,nums[i]])),fixed:explicitFlags?Object.fromEntries(keys.map((k,i)=>[k,flags[i]==='1'])):fixedDefaults,explicitFlags};
+  const explicitFlags=[legacyKeys.length,keys.length].includes(flags.length)&&/^[01]+$/.test(flags);
+  const planFixed=explicitFlags?{...fixedDefaults,...Object.fromEntries(keys.slice(0,flags.length).map((k,i)=>[k,flags[i]==='1']))}:fixedDefaults;
+  const explicitFamilyEstimate=parts.includes('familyEstimated=1');
+  const familyEstimated=planValues.family>0||explicitFamilyEstimate;
+  const suffix=nums.join(',')+(explicitFlags?'&fixed='+flags:'')+(explicitFamilyEstimate?'&familyEstimated=1':'');
+  return {values:planValues,fixed:planFixed,familyEstimated,suffix};
 }
 const fragment=fromFragment();
-const storageKey=fragment?'week-budget-v1:'+keys.map(k=>fragment.values[k]).join(',')+(fragment.explicitFlags?'&fixed='+encodeFixed(fragment.fixed):''):'week-budget-v1';
+const storageKey=fragment?'week-budget-v1:'+fragment.suffix:'week-budget-v1';
 function fromStorage(){try{
   const raw=JSON.parse(localStorage.getItem(storageKey));if(!raw)return null;
-  const v=raw.values||raw;if(!keys.every(k=>valid(v[k])))return null;
-  const f=raw.fixed&&keys.every(k=>typeof raw.fixed[k]==='boolean')?raw.fixed:null;
-  return {values:v,fixed:f};
+  const v=raw.values||raw;if(!legacyKeys.every(k=>valid(v[k])))return null;
+  const migrated={...v,family:valid(v.family)?v.family:0};
+  const f=raw.fixed&&legacyKeys.every(k=>typeof raw.fixed[k]==='boolean')?{...raw.fixed,family:typeof raw.fixed.family==='boolean'?raw.fixed.family:false}:null;
+  const familyEstimated=typeof raw.familyEstimated==='boolean'?raw.familyEstimated:migrated.family>0;
+  return {values:migrated,fixed:f,familyEstimated};
 }catch{return null}}
 const saved=fromStorage();
-let starting=fragment?fragment.values:defaults,startingFixed=fragment?fragment.fixed:fixedDefaults;
-let values={...(saved?saved.values:starting)},fixed={...(saved&&saved.fixed?saved.fixed:startingFixed)};
+let starting=fragment?fragment.values:defaults,startingFixed=fragment?fragment.fixed:fixedDefaults,startingFamily=fragment?fragment.familyEstimated:false;
+let values={...(saved?saved.values:starting)},fixed={...(saved&&saved.fixed?saved.fixed:startingFixed)},familyEstimated=saved?saved.familyEstimated:startingFamily;
 const el=id=>document.getElementById(id);const fmt=n=>new Intl.NumberFormat('en-US',{maximumFractionDigits:2}).format(n);
 
 const H=168;
@@ -282,7 +322,7 @@ const pct1=(n,d)=>d>0?new Intl.NumberFormat('en-US',{maximumFractionDigits:1,min
 let whatIfKey=null,whatIfTarget=null,whatIfBaseline=null,whatIfOptions=[],whatIfBudget=0,whatIfPlanned=0,whatIfDeficit=0;
 const node=(tag,cls,txt)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n};
 for(const g of groups){
-  const section=node('section','group'),title=node('h3');
+  const section=node('section','group'+(g.rows.length===1&&g.rows[0][0]==='family'?' family-group':'')),title=node('h3');
   const dot=node('span','dot');dot.style.background=g.color;
   title.append(dot,document.createTextNode(g.title));
   const total=node('output');title.append(total);g.total=total;section.append(title);
@@ -295,11 +335,12 @@ for(const g of groups){
     const toggle=node('button','classification');toggle.type='button';
     toggle.setAttribute('aria-label',label+' is fixed (inelastic)');toggle.addEventListener('click',()=>{fixed[key]=!fixed[key];update()});toggles.set(key,toggle);
     const foot=node('div','row-foot');foot.append(track,toggle);info.append(l,foot);
-    const input=node('input');input.id=key;input.type='number';input.min='0';input.max='168';input.step='0.5';input.inputMode='decimal';input.value=values[key];
+    const input=node('input');input.id=key;input.type='number';input.min='0';input.max='168';input.step='0.5';input.inputMode='decimal';input.value=key==='family'&&!familyEstimated?'':values[key];if(key==='family')input.placeholder='0';
     input.setAttribute('aria-label',label+' hours per week');
-    input.addEventListener('input',()=>{const n=Number(input.value);values[key]=valid(n)?n:0;update()});
-    input.addEventListener('change',()=>{input.value=values[key]});
-    const wrap=node('div','inputwrap');wrap.append(input,node('span',null,'h'));row.append(info,wrap);section.append(row)
+    input.addEventListener('input',()=>{const n=Number(input.value);if(key==='family')familyEstimated=input.value.trim()!==''&&valid(n);values[key]=valid(n)?n:0;update()});
+    input.addEventListener('change',()=>{input.value=key==='family'&&!familyEstimated?'':values[key]});
+    const wrap=node('div','inputwrap');wrap.append(input,node('span',null,'h'));row.append(info,wrap);section.append(row);
+    if(key==='family'){const note=node('p','family-estimate-note');note.id='familyEstimateNote';section.append(note);input.setAttribute('aria-describedby','familyEstimateNote')}
   }
   el('groups').append(section)
 }
@@ -342,10 +383,27 @@ el('whatIfHours').addEventListener('input',()=>{previewNotice();whatIfTarget=Num
 el('whatIfNumber').addEventListener('input',()=>{previewNotice();const n=Number(el('whatIfNumber').value);if(!Number.isFinite(n)||el('whatIfNumber').value==='')return;whatIfTarget=n;renderWhatIf(false);el('whatIfHours').value=whatIfTarget});
 el('whatIfNumber').addEventListener('change',()=>renderWhatIf());
 el('whatIfReset').onclick=()=>{previewNotice();setWhatIfSelection(whatIfKey,false)};
-el('whatIfApply').onclick=()=>{if(!whatIfKey||fixed[whatIfKey])return;const key=whatIfKey,n=whatIfTarget;if(!valid(n)||n>=values[key])return;values[key]=n;el(key).value=n;whatIfBaseline=n;whatIfTarget=n;update();el('whatIfNotice').textContent='Applied. Your plan has been updated.';el('feedback').textContent='Reduction applied to your plan.'};
+el('whatIfApply').onclick=()=>{if(!whatIfKey||fixed[whatIfKey])return;const key=whatIfKey,n=whatIfTarget;if(!valid(n)||n>=values[key])return;values[key]=n;if(key==='family')familyEstimated=true;el(key).value=n;whatIfBaseline=n;whatIfTarget=n;update();el('whatIfNotice').textContent='Applied. Your plan has been updated.';el('feedback').textContent='Reduction applied to your plan.'};
+function meterKey(container,flexOnly,remaining){
+  const host=el(container);host.replaceChildren();
+  function entry(label,value,color,stripes=false){
+    const item=node('div','meter-key-entry'+(stripes?' key-over':''));
+    const sw=node('span','key-swatch'+(stripes?' key-stripes':''));sw.style.background=color;sw.setAttribute('aria-hidden','true');
+    item.append(sw,node('span',null,label),node('span','key-hours',value));host.append(item)
+  }
+  for(const g of groups){
+    const rows=flexOnly?g.rows.filter(([k])=>!fixed[k]):g.rows;
+    if(!rows.length)continue;
+    const hours=rows.reduce((sum,[k])=>sum+values[k],0),unknown=rows.length===1&&rows[0][0]==='family'&&!familyEstimated;
+    if(flexOnly&&!hours&&!unknown)continue;
+    entry(g.title,unknown?'Not set':fmt(hours)+' h',g.color)
+  }
+  if(remaining>0)entry('Unallocated',fmt(remaining)+' h',flexOnly?'#dfebe0':'#49625f');
+  if(remaining<0)entry('Over budget',fmt(-remaining)+' h','#a74a39',true);
+}
 function updateDiscretionary(){
   const fixedTotal=keys.reduce((sum,k)=>sum+(fixed[k]?values[k]:0),0);
-  const flexible=groups.flatMap(g=>g.rows.filter(([k])=>!fixed[k]).map(([k,label])=>({key:k,label,color:g.color,hours:values[k]}))).sort((a,b)=>b.hours-a.hours);
+  const flexible=groups.flatMap(g=>g.rows.filter(([k])=>!fixed[k]).map(([k,label])=>({key:k,label,color:g.color,hours:values[k],unestimated:k==='family'&&!familyEstimated}))).sort((a,b)=>Number(a.unestimated)-Number(b.unestimated)||b.hours-a.hours);
   const planned=flexible.reduce((sum,a)=>sum+a.hours,0),budget=Math.max(0,H-fixedTotal),balance=budget-planned,deficit=Math.max(0,fixedTotal-H);
   const scale=Math.max(budget,planned)||1,limit=budget/scale*100;
   el('fixedTotal').textContent=fmt(fixedTotal);el('discAvailable').textContent=fmt(budget);el('discPlanned').textContent=fmt(planned);
@@ -367,12 +425,13 @@ function updateDiscretionary(){
   }
   for(const [rank,a] of flexible.entries()){
     if(a.hours>0){const seg=node('span');seg.style.width=(100*a.hours/scale)+'%';seg.style.background=a.color;seg.title=a.label+': '+fmt(a.hours)+' hours';bar.append(seg)}
-    const item=node('div','disc-item'),label=node('div','disc-name'),dot=node('span','dot');dot.style.background=a.color;label.append(node('span','rank',String(rank+1)+'.'),dot,document.createTextNode(a.label));
-    const amount=node('div','disc-num',fmt(a.hours)+' h'),share=node('div','disc-pct',pct1(a.hours,planned)),ofBudget=node('div','disc-of-budget',pct1(a.hours,budget));
-    share.setAttribute('aria-label','Share of planned flexible time: '+pct1(a.hours,planned));ofBudget.setAttribute('aria-label','Share of available discretionary budget: '+pct1(a.hours,budget));
+    const item=node('div','disc-item'+(a.unestimated?' unestimated':'')),label=node('div','disc-name'),dot=node('span','dot');dot.style.background=a.color;label.append(node('span','rank',a.unestimated?'—':String(rank+1)+'.'),dot,document.createTextNode(a.label));
+    const amount=node('div','disc-num',a.unestimated?'Not set':fmt(a.hours)+' h'),share=node('div','disc-pct',a.unestimated?'—':pct1(a.hours,planned)),ofBudget=node('div','disc-of-budget',a.unestimated?'—':pct1(a.hours,budget));
+    share.setAttribute('aria-label','Share of planned flexible time: '+(a.unestimated?'not estimated':pct1(a.hours,planned)));ofBudget.setAttribute('aria-label','Share of available discretionary budget: '+(a.unestimated?'not estimated':pct1(a.hours,budget)));
     const track=node('div','track'),fill=node('span');fill.style.width=(planned>0?100*a.hours/planned:0)+'%';fill.style.background=a.color;track.setAttribute('aria-hidden','true');track.append(fill);item.append(label,amount,share,ofBudget,track);list.append(item)
   }
   if(!flexible.length)list.append(node('div','note','No flexible activities. Tap a fixed label below to reclassify one.'));
+  meterKey('discMeterKey',true,balance);
   updateWhatIf(flexible,budget,planned,deficit);
   for(const k of keys){const t=toggles.get(k);t.textContent=fixed[k]?'Fixed':'Flexible';t.className='classification'+(fixed[k]?' is-fixed':'');t.setAttribute('aria-pressed',String(fixed[k]))}
 }
@@ -388,25 +447,27 @@ function update(){
   el('guidance').className='status '+(left<0?'bad':'good');
   el('meterNote').textContent=fmt(total)+' planned · '+percent(total)+' of budget';
   el('bar').replaceChildren();el('legend').replaceChildren();
+  el('estimateWarning').hidden=familyEstimated;el('familyEstimateNote').textContent=familyEstimated?'Family time is included in your estimate. Count shared meals or outings only once.':'Not estimated yet. Enter hours for family time; totals count 0 h until then. Count shared meals or outings only once.';el('familyEstimateNote').className='family-estimate-note'+(familyEstimated?'':' pending');
   el('limitLabel').style.left=limit+'%';el('limitMarker').style.left=limit+'%';
   el('overflow').hidden=over===0;el('overflow').style.left=limit+'%';el('overflow').style.width=(100-limit)+'%';
   el('scaleEnd').textContent=fmt(scale)+' h';
   el('bar').setAttribute('aria-label','Weekly allocation: '+fmt(total)+' planned, '+fmt(over)+' over 168 hours');
   for(const g of groups){
-    const n=g.rows.reduce((sum,[k])=>sum+values[k],0);g.total.textContent=fmt(n)+' h';
+    const n=g.rows.reduce((sum,[k])=>sum+values[k],0);const unknown=g.rows.length===1&&g.rows[0][0]==='family'&&!familyEstimated;g.total.textContent=unknown?'Not set':fmt(n)+' h';
     const seg=node('span');seg.style.width=(100*n/scale)+'%';seg.style.background=g.color;seg.title=g.title+': '+fmt(n)+' hours';el('bar').append(seg);
     const card=node('div','breakdown-card'),label=node('div','label'),dot=node('span','dot');dot.style.background=g.color;label.append(dot,document.createTextNode(g.title));
-    const amount=node('div','cat-total');amount.append(document.createTextNode(fmt(n)+' '),node('small',null,'h'));
-    const sub=node('div','cat-sub',percent(n)+' of the week'),track=node('div','track'),fill=node('span');fill.style.background=g.color;fill.style.width=Math.min(100,100*n/H)+'%';track.append(fill);
+    const amount=node('div','cat-total');amount.append(document.createTextNode(unknown?'—':fmt(n)+' '),node('small',null,unknown?'':'h'));
+    const sub=node('div','cat-sub',unknown?'Not estimated':percent(n)+' of the week'),track=node('div','track'),fill=node('span');fill.style.background=g.color;fill.style.width=Math.min(100,100*n/H)+'%';track.append(fill);
     card.append(label,amount,sub,track);el('legend').append(card);
     for(const [k] of g.rows)bars.get(k).style.width=Math.min(100,100*values[k]/H)+'%'
   }
+  meterKey('weeklyMeterKey',false,left);
   updateDiscretionary();
-  try{localStorage.setItem(storageKey,JSON.stringify({values,fixed}))}catch{}
+  try{localStorage.setItem(storageKey,JSON.stringify({values,fixed,familyEstimated}))}catch{}
 }
-function replace(v,f=fixed){values={...v};fixed={...f};whatIfKey=null;whatIfTarget=null;whatIfBaseline=null;previewNotice();for(const k of keys)el(k).value=values[k];update()}
-el('reset').onclick=()=>{replace(starting,startingFixed);el('feedback').textContent='Starting plan restored.'};
-el('clear').onclick=()=>{replace(Object.fromEntries(keys.map(k=>[k,0])));el('feedback').textContent='All estimates cleared.'};
-el('share').onclick=async()=>{const flags=encodeFixed(fixed);const url=location.href.split('#')[0]+'#v1='+keys.map(k=>values[k]).join(',')+(flags===encodeFixed(fixedDefaults)?'':'&fixed='+flags);try{await navigator.clipboard.writeText(url);el('feedback').textContent='Plan link copied.'}catch{window.prompt('Copy this plan link:',url)}};
+function replace(v,f=fixed,familyFlag=familyEstimated){values={...v};fixed={...f};familyEstimated=familyFlag;whatIfKey=null;whatIfTarget=null;whatIfBaseline=null;previewNotice();for(const k of keys)el(k).value=k==='family'&&!familyEstimated?'':values[k];update()}
+el('reset').onclick=()=>{replace(starting,startingFixed,startingFamily);el('feedback').textContent='Starting plan restored.'};
+el('clear').onclick=()=>{replace(Object.fromEntries(keys.map(k=>[k,0])),fixed,false);el('feedback').textContent='All estimates cleared.'};
+el('share').onclick=async()=>{const flags=encodeFixed(fixed);const url=location.href.split('#')[0]+'#v1='+keys.map(k=>values[k]).join(',')+(flags===encodeFixed(fixedDefaults)?'':'&fixed='+flags)+(familyEstimated&&values.family===0?'&familyEstimated=1':'');try{await navigator.clipboard.writeText(url);el('feedback').textContent='Plan link copied.'}catch{window.prompt('Copy this plan link:',url)}};
 update();
 </script></body></html>
